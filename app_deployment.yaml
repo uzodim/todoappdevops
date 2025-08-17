@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-app
+  namespace: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: todo-app
+  template:
+    metadata:
+      labels:
+        app: todo-app
+    spec:
+      containers:
+        - name: todo-app
+          image: gcr.io/steady-cat-469205-t7/my-app:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: MYSQL_HOST
+              value: "your-database-host" # або SQLite
+          volumeMounts:
+            - name: data
+              mountPath: /etc/todos
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: todo-app-pvc
